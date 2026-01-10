@@ -33,4 +33,11 @@ public class OtpCode {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private OtpChannel channel;
+
+    @Column(nullable = false)
+    private String destination; // email / phone
 }

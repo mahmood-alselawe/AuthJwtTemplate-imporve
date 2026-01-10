@@ -21,8 +21,14 @@ public class Token {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // نخليه للـ ACCESS فقط
     @Column(unique = true, length = 512)
     private String token;
+
+    // نخليه للـ REFRESH فقط
+    @Column(name = "token_hash", unique = true, length = 64)
+    private String tokenHash;
+
 
     @Enumerated(EnumType.STRING)
     private TokenType tokenType;
@@ -37,4 +43,7 @@ public class Token {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
+
+    @Column(length = 64)
+    private String deviceHash;
 }

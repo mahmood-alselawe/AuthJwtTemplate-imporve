@@ -1,5 +1,6 @@
 package com.example.securitytemplate.security.user;
 
+import com.example.securitytemplate.security.otp.OtpChannel;
 import com.example.securitytemplate.security.token.Token;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
@@ -44,7 +45,9 @@ public class User implements UserDetails {
 
     private boolean enabled = true;
 
-
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private OtpChannel otpChannel = OtpChannel.EMAIL;
 
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
     @JsonIgnore
